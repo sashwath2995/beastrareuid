@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>⚡ BEAST UID FINDER WEB ⚡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    background:#000;
+    color:white;
+    font-family:Segoe UI;
+    text-align:center;
+    padding:30px;
+    scroll-behavior:smooth;
+    margin:0;
+}
+
+h1{
+    font-size:48px;
+    color:#00f2ff;
+    text-shadow:0 0 20px #00f2ff;
+}
+
+.subtitle{
+    color:#888;
+    margin-bottom:30px;
+}
+
+.panel{
+    background:#0a0a0a;
+    padding:30px;
+    border-radius:15px;
+    border:1px solid #222;
+    display:inline-block;
+    transition:.3s;
+    max-width:95%;
+}
+
+.panel:hover{
+    box-shadow:0 0 25px #00f2ff;
+}
+
+button{
+    padding:12px 25px;
+    background:#00f2ff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:5px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #00f2ff;
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.card{
+    background:#0a0a0a;
+    padding:20px;
+    border-radius:12px;
+    border:1px solid #222;
+    min-width:150px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px #00f2ff;
+}
+
+.results{
+    margin-top:40px;
+    max-width:1000px;
+    margin-left:auto;
+    margin-right:auto;
+    text-align:left;
+}
+
+.section{
+    background:#050505;
+    border:1px solid #222;
+    border-radius:12px;
+    padding:20px;
+    margin-top:30px;
+}
+
+.idbox{
+    background:#0f0f0f;
+    border:1px solid #1a1a1a;
+    padding:14px;
+    border-radius:10px;
+    margin-top:10px;
+    transition:.3s;
+}
+
+.idbox:hover{
+    border:1px solid #00f2ff;
+    box-shadow:0 0 18px #00f2ff;
+    transform:scale(1.03);
+}
+
+.elite{color:#ffd700;}
+.high{color:#00ff9c;}
+.standard{color:#00f2ff;}
+
+.pattern{
+    font-size:12px;
+    color:#777;
+}
+
+.search{
+    margin-top:25px;
+}
+
+.search input{
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    width:220px;
+    max-width:80%;
+}
+
+/* TELEGRAM PANEL */
+.telegram{
+    position:fixed;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#0a0a0a;
+    border:1px solid #222;
+    padding:15px;
+    border-radius:12px;
+    width:160px;
+    transition:.3s;
+    z-index:9999;
+}
+
+.telegram:hover{
+    transform:translateY(-50%) scale(1.08);
+    box-shadow:0 0 25px #00f2ff;
+    border:1px solid #00f2ff;
+}
+
+.tgbtn{
+    display:block;
+    background:#0088cc;
+    color:white;
+    padding:8px;
+    margin-top:8px;
+    border-radius:6px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.tgbtn:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 15px #0088cc;
+}
+
+footer{
+    margin-top:60px;
+    color:#555;
+}
+
+footer a{
+    color:#00f2ff;
+    text-decoration:none;
+}
+
+/* Leaderboard animation */
+#leaderboardSection{
+    display:none;
+    opacity:0;
+    transform:translateY(30px);
+    transition: all 0.6s ease;
+}
+
+#leaderboardSection.show{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Mobile responsive */
+@media (max-width:480px){
+    .panel, .stats, .results{
+        width:95%;
+        margin:0 auto;
+    }
+    .search input{
+        width:80%;
+    }
+    .telegram{
+        width:130px;
+    }
+}
+
+@media (max-width:380px){
+    .telegram{
+        top:auto;
+        bottom:15px;
+        left:15px;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="telegram">
+    <b>TELEGRAM</b>
+    <p style="font-size:12px;color:#777">Support / Owner</p>
+    <a class="tgbtn" href="https://t.me/LocalCoreX" target="_blank">@LocalCoreX</a>
+    <a class="tgbtn" href="https://t.me/beastcorp1" target="_blank">Telegram Group</a>
+</div>
+
+<h1>⚡ BEAST UID FINDER WEB ⚡</h1>
+<p class="subtitle">Ultimate Rare UID Scanner</p>
+
+<div class="panel">
+    <input type="file" id="fileInput"><br><br>
+    <button onclick="scan()">SCAN IDS</button>
+    <button onclick="downloadRare()">DOWNLOAD RARE IDS</button>
+</div>
+
+<div class="search">
+    <input type="text" id="searchBox" placeholder="Enter UID">
+    <button onclick="searchUID()">SEARCH</button>
+
+    <div id="leaderboardBtn" style="display:none; margin-top:15px;">
+        <button onclick="goLeaderboard()" style="
+            background:#ffd700;
+            color:black;
+            font-weight:bold;
+            padding:10px 18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        ">
+        🏆 Click Here To Show Leaderboard
+        </button>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="card">
+        <h2 id="total">0</h2>
+        <p>Total Accounts</p>
+    </div>
+    <div class="card">
+        <h2 id="elitecount">0</h2>
+        <p>Elite Rare</p>
+    </div>
+    <div class="card">
+        <h2 id="highcount">0</h2>
+        <p>High Rare</p>
+    </div>
+    <div class="card">
+        <h2 id="standardcount">0</h2>
+        <p>Standard Rare</p>
+    </div>
+</div>
+
+<div class="results">
+    <div class="section">
+        <h2 class="elite">🏆 Elite Rare IDs</h2>
+        <div id="elite"></div>
+    </div>
+    <div class="section">
+        <h2 class="high">💎 High Rare IDs</h2>
+        <div id="high"></div>
+    </div>
+    <div class="section">
+        <h2 class="standard">⭐ Standard Rare IDs</h2>
+        <div id="standard"></div>
+    </div>
+</div>
+
+<div class="section" id="leaderboardSection">
+    <h2>🏆 Top Rare Leaderboard</h2>
+    <div id="leaderboard"></div>
+</div>
+
+<footer>
+    <p>© 2026 BEAST RARE UID FINDER WEB</p>
+    <p>Website coded by <a href="https://t.me/LocalCoreX">Beast</a></p>
+</footer>
+
+<script>
+let rareList=[]
+let leaderboard=[]
+
+function scoreID(id){
+    let score=0
+    if(/(\d)\1{5}/.test(id)) score+=100
+    if(/(\d)\1{4}/.test(id)) score+=70
+    if(/(\d)\1{3}/.test(id)) score+=40
+    if(/12345|23456|34567/.test(id)) score+=50
+    if(/(\d)(\d)(\d)\3\2\1/.test(id)) score+=60
+    if(id.endsWith("00000")) score+=80
+    return score
+}
+
+function scan(){
+    let file=document.getElementById("fileInput").files[0]
+    if(!file) return alert("Upload JSON file")
+
+    let reader=new FileReader()
+    reader.onload=function(e){
+        let data=JSON.parse(e.target.result)
+        let elite="",high="",standard=""
+        let ec=0,hc=0,sc=0
+        leaderboard=[]
+        rareList=[]
+
+        data.forEach(acc=>{
+            let id=acc.account_id||""
+            let uid=acc.uid||""
+            let pass=acc.password||""
+            let score=scoreID(id)
+            if(score==0) return
+
+            leaderboard.push({id,uid,pass,score})
+            rareList.push(id+" | "+uid+" | "+pass)
+
+            let box=`<div class="idbox">
+<b>ID:</b> ${id}<br>
+<b>UID:</b> ${uid}<br>
+<b>Password:</b> ${pass}<br>
+<span class="pattern">Score: ${score}</span>
+</div>`
+
+            if(score>=90){
+                elite+=box; ec++
+            } else if(score>=60){
+                high+=box; hc++
+            } else{
+                standard+=box; sc++
+            }
+        })
+
+        leaderboard.sort((a,b)=>b.score-a.score)
+
+        let topHTML=""
+        leaderboard.slice(0,100).forEach((r,i)=>{
+            topHTML+=`<div>${i+1}. ${r.id} | ${r.uid} | Score: ${r.score}</div>`
+        })
+
+        document.getElementById("leaderboard").innerHTML=topHTML
+        document.getElementById("elite").innerHTML=elite
+        document.getElementById("high").innerHTML=high
+        document.getElementById("standard").innerHTML=standard
+        document.getElementById("total").innerText=data.length
+        document.getElementById("elitecount").innerText=ec
+        document.getElementById("highcount").innerText=hc
+        document.getElementById("standardcount").innerText=sc
+
+        // Show leaderboard button immediately
+        document.getElementById("leaderboardBtn").style.display = "block";
+    }
+    reader.readAsText(file)
+}
+
+function downloadRare(){
+    let blob=new Blob([rareList.join("\n")],{type:"text/plain"})
+    let a=document.createElement("a")
+    a.href=URL.createObjectURL(blob)
+    a.download="beast_rare_uid_web.txt"
+    a.click()
+}
+
+function searchUID(){
+    let input=document.getElementById("searchBox").value.toLowerCase()
+    let boxes=document.querySelectorAll(".idbox")
+    let found=false
+
+    boxes.forEach(box=>{
+        if(box.innerText.toLowerCase().includes(input) && !found){
+            found=true
+            box.scrollIntoView({behavior:"smooth",block:"center"})
+            box.style.boxShadow="0 0 30px gold"
+            setTimeout(()=>{ box.style.boxShadow="0 0 18px #00f2ff" },3000)
+        }
+    })
+
+    if(!found) alert("UID not found")
+}
+
+function goLeaderboard(){
+    let board=document.getElementById("leaderboardSection")
+    board.classList.add("show")
+    setTimeout(()=>{ board.scrollIntoView({behavior:"smooth", block:"start"}) },100)
+}
+</script>
+</body>
+</html>
